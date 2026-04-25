@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama lógico do MGPEB</title>
+  <desc id="desc">Diagrama vetorial com portas AND e OR conectadas às entradas booleanas do MGPEB para autorização de pouso.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { fill: #111827; font: 700 34px "Segoe UI", Calibri, sans-serif; }
+      .subtitle { fill: #4b5563; font: 400 18px "Segoe UI", Calibri, sans-serif; }
+      .groupLabel { fill: #374151; font: 700 13px "Segoe UI", Calibri, sans-serif; letter-spacing: .08em; }
+      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
+      .gate { fill: #ffffff; stroke: #111827; stroke-width: 3; }
+      .gateText { fill: #111827; font: 700 21px "Segoe UI", Calibri, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .boxTitle { fill: #111827; font: 700 16px "Segoe UI", Calibri, sans-serif; }
+      .boxSub { fill: #475569; font: 400 12.5px "Segoe UI", Calibri, sans-serif; }
+      .wire { fill: none; stroke: #111827; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .wireAccent { fill: none; stroke: #1d4ed8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .pin { fill: #ffffff; stroke: #111827; stroke-width: 2.2; }
+      .pinAccent { fill: #ffffff; stroke: #1d4ed8; stroke-width: 2.2; }
+      .output { fill: #111827; stroke: #111827; stroke-width: 2; }
+      .outputText { fill: #ffffff; font: 700 17px "Segoe UI", Calibri, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .formulaBox { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; }
+      .formula { fill: #111827; font: 700 16px Consolas, "Courier New", monospace; }
+      .caption { fill: #475569; font: 400 14px "Segoe UI", Calibri, sans-serif; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="900"/>
+
+  <text class="title" x="72" y="58">Diagrama lógico do MGPEB</text>
+  <text class="subtitle" x="72" y="88">Representação vetorial da expressão booleana de autorização de pouso da missão Aurora Siger</text>
+
+  <text class="groupLabel" x="72" y="122">ENTRADAS OPERACIONAIS</text>
+
+  <rect class="box" x="72" y="132" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="156">SENSORES_OK</text>
+  <text class="boxSub" x="92" y="178">sensores íntegros e confiáveis</text>
+
+  <rect class="box" x="72" y="202" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="226">AREA_LIVRE</text>
+  <text class="boxSub" x="92" y="248">área de pouso disponível</text>
+
+  <rect class="box" x="72" y="282" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="306">ATMOSFERA_OK</text>
+  <text class="boxSub" x="92" y="328">sem tempestade de poeira</text>
+
+  <rect class="box" x="72" y="352" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="376">VENTO_OK</text>
+  <text class="boxSub" x="92" y="398">vento_lateral &lt;= limite_vento</text>
+
+  <text class="groupLabel" x="72" y="472">ENTRADAS DE SUPORTE</text>
+
+  <rect class="box" x="72" y="482" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="506">COMBUSTIVEL_OK</text>
+  <text class="boxSub" x="92" y="528">combustível mínimo regular</text>
+
+  <rect class="box" x="72" y="552" width="278" height="58" rx="8"/>
+  <text class="boxTitle" x="92" y="576">PRIORIDADE_EMERGENCIAL</text>
+  <text class="boxSub" x="92" y="598">criticidade e reserva mínima</text>
+
+  <!-- Etapa 1: pares operacionais ligados a portas AND binárias. -->
+  <path class="gate" d="M430 136 L484 136 A49 49 0 0 1 484 234 L430 234 Z"/>
+  <text class="gateText" x="482" y="185">AND</text>
+  <text class="caption" x="482" y="258">sensores e área</text>
+
+  <path class="wire" d="M350 161 H430"/>
+  <path class="wire" d="M350 231 H430"/>
+  <circle class="pin" cx="430" cy="161" r="4.5"/>
+  <circle class="pin" cx="430" cy="231" r="4.5"/>
+
+  <path class="gate" d="M430 286 L484 286 A49 49 0 0 1 484 384 L430 384 Z"/>
+  <text class="gateText" x="482" y="335">AND</text>
+  <text class="caption" x="482" y="408">atmosfera e vento</text>
+
+  <path class="wire" d="M350 311 H430"/>
+  <path class="wire" d="M350 381 H430"/>
+  <circle class="pin" cx="430" cy="311" r="4.5"/>
+  <circle class="pin" cx="430" cy="381" r="4.5"/>
+
+  <!-- Consolidação das condições operacionais. -->
+  <path class="gate" d="M654 175 L728 175 A85 85 0 0 1 728 345 L654 345 Z"/>
+  <text class="gateText" x="727" y="260">AND</text>
+  <text class="caption" x="727" y="374">condições operacionais</text>
+
+  <path class="wire" d="M533 185 H654"/>
+  <path class="wire" d="M533 335 H654"/>
+  <circle class="pin" cx="654" cy="185" r="4.5"/>
+  <circle class="pin" cx="654" cy="335" r="4.5"/>
+
+  <!-- Combustível regular ou exceção emergencial. -->
+  <path class="gate" d="M422 474 C470 448 552 448 614 546 C552 644 470 644 422 618 C452 574 452 518 422 474 Z"/>
+  <text class="gateText" x="520" y="546">OR</text>
+  <text class="caption" x="520" y="670">combustível ou emergência</text>
+
+  <path class="wire" d="M350 511 H444"/>
+  <path class="wire" d="M350 581 H444"/>
+  <circle class="pin" cx="444" cy="511" r="4.5"/>
+  <circle class="pin" cx="444" cy="581" r="4.5"/>
+
+  <!-- Decisão final: condições operacionais AND suporte de combustível/emergência. -->
+  <path class="gate" d="M940 312 L1014 312 A88 88 0 0 1 1014 488 L940 488 Z"/>
+  <text class="gateText" x="1014" y="400">AND</text>
+  <text class="caption" x="1014" y="518">decisão final</text>
+
+  <path class="wireAccent" d="M813 260 H884 V345 H940"/>
+  <path class="wireAccent" d="M614 546 H842 V455 H940"/>
+  <circle class="pinAccent" cx="940" cy="345" r="4.8"/>
+  <circle class="pinAccent" cx="940" cy="455" r="4.8"/>
+
+  <path class="wireAccent" d="M1102 400 H1162"/>
+  <rect class="output" x="1162" y="360" width="198" height="80" rx="8"/>
+  <text class="outputText" x="1261" y="390">AUTORIZAR</text>
+  <text class="outputText" x="1261" y="416">POUSO</text>
+
+  <!-- Fórmula final preservada em sua forma compacta. -->
+  <rect class="formulaBox" x="72" y="718" width="1288" height="76" rx="8"/>
+  <text class="formula" x="98" y="748">AUTORIZAR = (SENSORES_OK AND AREA_LIVRE AND ATMOSFERA_OK AND VENTO_OK)</text>
+  <text class="formula" x="98" y="774">             AND (COMBUSTIVEL_OK OR PRIORIDADE_EMERGENCIAL)</text>
+</svg>

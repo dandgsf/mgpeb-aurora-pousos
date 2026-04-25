@@ -1,0 +1,80 @@
+﻿MGPEB - MODULO DE GERENCIAMENTO DE POUSO E ESTABILIZACAO DE BASE
+
+CENARIO INICIAL
+  - Atmosfera ok: True
+  - Area livre: True
+  - Tempestade de po: False
+  - Vento lateral: 18
+
+MODULOS CADASTRADOS
+  - MED-01 | tipo=suporte_medico | prioridade=5 | combustivel=24 | chegada=09:58
+  - ENE-02 | tipo=energia | prioridade=5 | combustivel=47 | chegada=10:00
+  - COM-03 | tipo=comunicacao | prioridade=4 | combustivel=44 | chegada=10:03
+  - HAB-04 | tipo=habitacao | prioridade=4 | combustivel=62 | chegada=10:05
+  - LOG-05 | tipo=logistica | prioridade=4 | combustivel=31 | chegada=10:08
+  - LAB-06 | tipo=laboratorio_cientifico | prioridade=3 | combustivel=55 | chegada=10:12
+
+BUSCAS LINEARES
+  - Menor combustivel: MED-01 com 24
+  - Maior prioridade: MED-01 com prioridade 5
+  - Modulos do tipo comunicacao: 1
+    * COM-03
+
+ORDENACOES
+  - Fila reorganizada por prioridade:
+    * MED-01 -> prioridade 5
+    * ENE-02 -> prioridade 5
+    * COM-03 -> prioridade 4
+    * HAB-04 -> prioridade 4
+    * LOG-05 -> prioridade 4
+    * LAB-06 -> prioridade 3
+  - Ordem cronologica de chegada:
+    * MED-01 -> chegada 09:58
+    * ENE-02 -> chegada 10:00
+    * COM-03 -> chegada 10:03
+    * HAB-04 -> chegada 10:05
+    * LOG-05 -> chegada 10:08
+    * LAB-06 -> chegada 10:12
+  - Ordem por combustivel critico:
+    * MED-01 -> combustivel 24
+    * LOG-05 -> combustivel 31
+    * COM-03 -> combustivel 44
+    * ENE-02 -> combustivel 47
+    * LAB-06 -> combustivel 55
+    * HAB-04 -> combustivel 62
+
+RESULTADO DA FILA DE POUSO
+  - MED-01: AUTORIZADO | Pouso liberado pelas regras booleanas do MGPEB.
+  - ENE-02: AUTORIZADO | Pouso liberado pelas regras booleanas do MGPEB.
+  - COM-03: AUTORIZADO | Pouso liberado pelas regras booleanas do MGPEB.
+  - HAB-04: AUTORIZADO | Pouso liberado pelas regras booleanas do MGPEB.
+  - LOG-05: ALERTA | Sensores inconsistentes bloquearam o pouso.
+  - LAB-06: ESPERA | Area de pouso indisponivel no momento.
+
+MODULOS POUSADOS
+  - MED-01 | tipo=suporte_medico | prioridade=5 | combustivel=24 | chegada=09:58
+  - ENE-02 | tipo=energia | prioridade=5 | combustivel=47 | chegada=10:00
+  - COM-03 | tipo=comunicacao | prioridade=4 | combustivel=44 | chegada=10:03
+  - HAB-04 | tipo=habitacao | prioridade=4 | combustivel=62 | chegada=10:05
+
+MODULOS EM ESPERA
+  - LAB-06 | tipo=laboratorio_cientifico | prioridade=3 | combustivel=55 | chegada=10:12
+
+MODULOS EM ALERTA
+  - LOG-05 | tipo=logistica | prioridade=4 | combustivel=31 | chegada=10:08
+
+PILHA DE ALERTAS
+  - LAB-06: em espera por restricao operacional
+  - LOG-05: alerta critico - Sensores inconsistentes bloquearam o pouso.
+
+PROJECAO DOS MODULOS EM ESPERA
+  - LAB-06: combustivel projetado = 49
+
+MODELAGEM MATEMATICA
+  - Formula adotada: C(t) = C0 - k * t
+  - C0 = 47
+  - k = 2
+  - t = 3
+  - Combustivel restante = 41
+  - Analise: Quanto maior o tempo de espera, menor o combustivel restante. Por isso o MGPEB monitora modulos criticos antes de autorizar novos pousos.
+
