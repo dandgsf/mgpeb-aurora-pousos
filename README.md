@@ -2,6 +2,8 @@
 
 Projeto da **Fase 02** da missão **Aurora Siger**. Este repositório contém um protótipo em Python e a documentação técnica de apoio para o MGPEB, em conformidade com o enunciado em [mgpeb_instructions.md](./mgpeb_instructions.md).
 
+Repositório do projeto completo: [github.com/dandgsf/mgpeb-aurora-pousos](https://github.com/dandgsf/mgpeb-aurora-pousos).
+
 ## Objetivos
 
 - Modelar o cenário de pouso dos módulos da base **Aurora Siger**.
