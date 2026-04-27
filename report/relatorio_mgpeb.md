@@ -1,5 +1,7 @@
 # Relatório Técnico - MGPEB
 
+<small>Repositório do projeto completo: [github.com/dandgsf/mgpeb-aurora-pousos](https://github.com/dandgsf/mgpeb-aurora-pousos).</small>
+
 ## 1. Introdução
 
 O MGPEB, Módulo de Gerenciamento de Pouso e Estabilização de Base, foi projetado para a missão **Aurora Siger** com o objetivo de organizar o pouso dos módulos iniciais da colônia marciana. O sistema simula a análise de condições operacionais, a reorganização da fila de pouso, a classificação dos módulos por estado e a produção de registros técnicos para auditoria.
